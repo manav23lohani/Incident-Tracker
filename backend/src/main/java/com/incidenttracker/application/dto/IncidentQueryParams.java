@@ -47,6 +47,8 @@ public class IncidentQueryParams {
     private String sortDirection = "DESC";
 
     // Filter parameters (optional, trimmed and validated by framework)
+    private String title;
+
     private String service;
 
     private SeverityLevel severity;
@@ -65,6 +67,7 @@ public class IncidentQueryParams {
                 ", pageSize=" + pageSize +
                 ", sortBy='" + sortBy + '\'' +
                 ", sortDirection='" + sortDirection + '\'' +
+                ", title='" + (title != null ? title.trim() : null) + '\'' +
                 ", service='" + (service != null ? service.trim() : null) + '\'' +
                 ", severity=" + severity +
                 ", status=" + status +

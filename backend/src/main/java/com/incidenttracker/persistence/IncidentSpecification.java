@@ -12,6 +12,24 @@ import org.springframework.data.jpa.domain.Specification;
 public class IncidentSpecification {
 
     /**
+     * Specification for filtering by title (case-insensitive substring match).
+     *
+     * @param title the title to filter by (nullable)
+     * @return Specification or null if title is null
+     */
+    public static Specification<Incident> hasTitle(String title) {
+        return (root, query, criteriaBuilder) -> {
+            if (title == null || title.isBlank()) {
+                return criteriaBuilder.conjunction();
+            }
+            return criteriaBuilder.like(
+                criteriaBuilder.lower(root.get("title")),
+                "%" + title.toLowerCase() + "%"
+            );
+        };
+    }
+
+    /**
      * Specification for filtering by service name (case-insensitive substring match).
      *
      * @param service the service name to filter by (nullable)
@@ -80,6 +98,7 @@ public class IncidentSpecification {
     /**
      * Combines multiple filter specifications using AND logic.
      *
+     * @param title title filter
      * @param service service name filter
      * @param severity severity level filter
      * @param status incident status filter
@@ -87,13 +106,15 @@ public class IncidentSpecification {
      * @return combined Specification with all filters
      */
     public static Specification<Incident> withFilters(
+        String title,
         String service,
         SeverityLevel severity,
         IncidentStatus status,
         String owner
     ) {
         return Specification
-            .where(hasService(service))
+            .where(hasTitle(title))
+            .and(hasService(service))
             .and(hasSeverity(severity))
             .and(hasStatus(status))
             .and(hasOwner(owner));

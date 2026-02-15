@@ -73,10 +73,11 @@ public class IncidentController {
      * - pageSize: number of records per page (default: 20, range: 1-100)
      * - sortBy: field to sort by (default: createdAt, allowed: id, title, service, severity, status, owner, createdAt, updatedAt)
      * - sortDirection: sort direction (default: DESC, allowed: ASC, DESC)
-     * - service: filter by service name (case-insensitive)
+     * - title: filter by incident title (case-insensitive substring match)
+     * - service: filter by service name (case-insensitive substring match)
      * - severity: filter by severity level (SEV1, SEV2, SEV3, SEV4)
      * - status: filter by status (OPEN, MITIGATED, RESOLVED)
-     * - owner: filter by owner name (case-insensitive)
+     * - owner: filter by owner name (case-insensitive substring match)
      *
      * @param queryParams validated pagination and filter parameters
      * @return ResponseEntity with paginated incidents (HTTP 200)
@@ -85,18 +86,20 @@ public class IncidentController {
     public ResponseEntity<PaginatedResponse<IncidentResponse>> getIncidents(
         @Valid IncidentQueryParams queryParams
     ) {
-        log.info("Received request to list incidents - page: {}, size: {}", 
+        log.info("Received request to list incidents - page: {}, size: {}",
                  queryParams.getPageNumber(), queryParams.getPageSize());
-        
+
         // Trim filter strings to remove extra whitespace
+        String title = queryParams.getTitle() != null ? queryParams.getTitle().trim() : null;
         String service = queryParams.getService() != null ? queryParams.getService().trim() : null;
         String owner = queryParams.getOwner() != null ? queryParams.getOwner().trim() : null;
-        
+
         PaginatedResponse<IncidentResponse> response = incidentService.getIncidents(
             queryParams.getPageNumber(),
             queryParams.getPageSize(),
             queryParams.getSortBy(),
             queryParams.getSortDirection(),
+            title,
             service,
             queryParams.getSeverity(),
             queryParams.getStatus(),

@@ -209,7 +209,7 @@ class IncidentServiceImplTest {
 
         // Act
         PaginatedResponse<IncidentResponse> result = incidentService.getIncidents(
-            0, 20, "createdAt", "DESC", null, null, null, null
+            0, 20, "createdAt", "DESC", null, null, null, null, null
         );
 
         // Assert

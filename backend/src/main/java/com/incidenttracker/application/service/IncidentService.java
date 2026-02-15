@@ -35,6 +35,7 @@ public interface IncidentService {
      * @param pageSize number of records per page
      * @param sortBy field to sort by
      * @param sortDirection sort direction (ASC/DESC)
+     * @param title filter by title
      * @param service filter by service
      * @param severity filter by severity
      * @param status filter by status
@@ -46,6 +47,7 @@ public interface IncidentService {
         int pageSize,
         String sortBy,
         String sortDirection,
+        String title,
         String service,
         SeverityLevel severity,
         IncidentStatus status,

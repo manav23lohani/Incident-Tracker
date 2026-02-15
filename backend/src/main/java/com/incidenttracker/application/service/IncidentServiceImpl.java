@@ -63,17 +63,18 @@ public class IncidentServiceImpl implements IncidentService {
         int pageSize,
         String sortBy,
         String sortDirection,
+        String title,
         String service,
         SeverityLevel severity,
         IncidentStatus status,
         String owner
     ) {
-        log.debug("Fetching incidents with filters - page: {}, size: {}, sort: {}", 
+        log.debug("Fetching incidents with filters - page: {}, size: {}, sort: {}",
                  pageNumber, pageSize, sortBy);
 
         // Build Sort object from pre-validated parameters
-        Sort.Direction direction = "DESC".equalsIgnoreCase(sortDirection) 
-            ? Sort.Direction.DESC 
+        Sort.Direction direction = "DESC".equalsIgnoreCase(sortDirection)
+            ? Sort.Direction.DESC
             : Sort.Direction.ASC;
         Sort sort = Sort.by(direction, sortBy);
 
@@ -81,7 +82,7 @@ public class IncidentServiceImpl implements IncidentService {
         Pageable pageable = PageRequest.of(pageNumber, pageSize, sort);
 
         // Build dynamic specification using ORM Criteria API
-        var specification = IncidentSpecification.withFilters(service, severity, status, owner);
+        var specification = IncidentSpecification.withFilters(title, service, severity, status, owner);
 
         // Fetch paginated results using specification
         Page<Incident> incidentPage = incidentRepository.findAll(specification, pageable);
